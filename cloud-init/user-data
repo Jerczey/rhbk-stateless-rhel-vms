@@ -1,0 +1,21 @@
+#cloud-config
+# Lab user for Keycloak-stateless RHEL 10 VMs.
+# ssh_authorized_keys: public key only.
+
+user: admin
+password: changeme
+chpasswd: { expire: False }
+ssh_pwauth: true
+
+ssh_authorized_keys:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP4ShjeZZ907GYYlv1cRlKxvNCtDPcjT1iIIuCsqV4A/ jerczey@jerczeyP16v
+
+# Guests from the golden qcow2 are often unregistered (no dnf repos).
+# Stage Java + images with scripts/stage-guest-deps.sh instead of package_update.
+package_update: false
+
+runcmd:
+  - systemctl enable --now chronyd || true
+  - mkdir -p /opt/keycloak /opt/rhbk-lab /opt/java
+  - chown -R admin:admin /opt/keycloak /opt/rhbk-lab /opt/java
+

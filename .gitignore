@@ -1,0 +1,12 @@
+secrets/*
+!secrets/*.example
+!secrets/.gitignore
+downloads/
+lb/haproxy.cfg
+*.pem
+postgres/primary/data/
+postgres/standby/data/
+config/lab.env
+artifacts/
+build/
+benchmark-results/

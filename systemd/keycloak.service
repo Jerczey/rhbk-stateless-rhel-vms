@@ -1,0 +1,23 @@
+[Unit]
+Description=Keycloak multi-cluster v2 (stateless) lab
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=keycloak
+Group=keycloak
+WorkingDirectory=/opt/keycloak-lab
+# Point EnvironmentFile at the site you deploy this unit on (site-a or site-b start script).
+EnvironmentFile=/opt/keycloak-lab/config/lab.env
+EnvironmentFile=/opt/keycloak-lab/secrets/keycloak-admin.env
+# Example for Site A — on Site B change ExecStart to keycloak/site-b/start-keycloak.sh
+ExecStart=/opt/keycloak-lab/keycloak/site-a/start-keycloak.sh
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=10240
+# Give HAProxy time to mark the node down before process exit (matches --shutdown-delay).
+TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target

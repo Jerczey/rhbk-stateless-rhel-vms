@@ -1,0 +1,28 @@
+# Rendered by lb/start-haproxy.sh from config/lab.env
+# Placeholders: __SITE_A_HOST__ __SITE_A_KC_HTTPS_PORT__ __SITE_B_HOST__ __SITE_B_KC_HTTPS_PORT__
+#               __PUBLIC_HOSTNAME__ __LB_HTTPS_PORT__
+
+global
+  log stdout format raw local0
+  maxconn 2048
+
+defaults
+  log global
+  mode http
+  option httplog
+  timeout connect 5s
+  timeout client  60s
+  timeout server  60s
+  timeout check   5s
+
+frontend keycloak_front
+  bind *:__LB_HTTPS_PORT__ ssl crt /etc/haproxy/certs/keycloak.pem
+  default_backend keycloak_sites
+
+backend keycloak_sites
+  balance roundrobin
+  # With --features=stateless, sticky sessions are not recommended.
+  option httpchk GET /lb-check
+  http-check expect string UP
+  server site_a __SITE_A_HOST__:__SITE_A_KC_HTTPS_PORT__ ssl verify none sni str(__PUBLIC_HOSTNAME__) check check-ssl check-sni __PUBLIC_HOSTNAME__ inter 5s fall 3 rise 2
+  server site_b __SITE_B_HOST__:__SITE_B_KC_HTTPS_PORT__ ssl verify none sni str(__PUBLIC_HOSTNAME__) check check-ssl check-sni __PUBLIC_HOSTNAME__ inter 5s fall 3 rise 2
