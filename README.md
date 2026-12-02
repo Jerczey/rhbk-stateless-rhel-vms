@@ -107,7 +107,7 @@ Optional: install [`systemd/keycloak.service`](systemd/keycloak.service) on each
 | `postgres/` | Primary / standby lab configs |
 | `scripts/` | Download, TLS, health, sync replication helpers |
 | `systemd/` | RHEL unit template |
-| `docs/` | Architecture, hosts worksheet, runbook |
+| `docs/` | Architecture, hosts worksheet, runbook, [**RESULTS**](docs/RESULTS.md) (CPU RPS matrix) |
 
 ---
 
